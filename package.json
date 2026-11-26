@@ -1,0 +1,27 @@
+{
+  "name": "imgur-unblock-uk",
+  "version": "1.0.0",
+  "description": "Browser extension that shows imgur images, videos and albums in the UK.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/72c/imgur-unblock-uk.git" },
+  "homepage": "https://github.com/72c/imgur-unblock-uk#readme",
+  "bugs": { "url": "https://github.com/72c/imgur-unblock-uk/issues" },
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "test": "node --test \"test/unit/**/*.test.mjs\"",
+    "lint": "node scripts/build.mjs && web-ext lint --source-dir dist/firefox",
+    "browsers": "npx @puppeteer/browsers install firefox@stable --path .cache/browsers",
+    "e2e:edge": "node scripts/build.mjs && node test/e2e/run.mjs --browser=edge",
+    "e2e:firefox": "node scripts/build.mjs && node test/e2e/run.mjs --browser=firefox",
+    "package": "node scripts/build.mjs && web-ext build -s dist/firefox -a dist/artifacts -n imgur-unblock-firefox-{version}.zip --overwrite-dest && web-ext build -s dist/chromium -a dist/artifacts -n imgur-unblock-chromium-{version}.zip --overwrite-dest"
+  },
+  "devDependencies": {
+    "puppeteer-core": "25.14.0",
+    "web-ext": "10.8.0",
+    "@puppeteer/browsers": "3.2.5"
+  }
+}

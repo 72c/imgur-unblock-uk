@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: embeds</title>
+<script>
+  // E6: records every ibx:embedSize message and which iframe sent it. Registered before any frame loads.
+  window.R = { msgs: [] };
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || typeof d !== 'object' || d.type !== 'ibx:embedSize') return;
+    let frame = null;
+    for (const f of document.querySelectorAll('iframe')) {
+      if (f.contentWindow === e.source) {
+        frame = { id: f.id || null, cls: f.className || null, src: f.getAttribute('src') };
+        break;
+      }
+    }
+    if (window.R.msgs.length < 2000) window.R.msgs.push({ origin: e.origin, height: d.height, frame, at: Date.now() });
+  });
+</script>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; max-width: 760px; }
+  iframe { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: embeds</h1>
+
+<!-- E6: album blockquote; the content script replaces it with a Viewer embed iframe -->
+<blockquote class="imgur-embed-pub" lang="en" data-id="a/0gqRnTf"><a href="https://imgur.com/a/0gqRnTf">imgur album 0gqRnTf</a></blockquote>
+
+<!-- E6: imgur album iframe (DNR rule 200). Deliberately only 60 px tall: only ibx:embedSize can make it >= 120 px. -->
+<iframe id="f-album" src="https://imgur.com/a/0gqRnTf/embed?pub=true&amp;context=false" width="540" height="60" scrolling="no" style="border:0" allowfullscreen></iframe>
+
+<!-- E6: imgur video iframe (DNR rule 200), also 60 px -->
+<iframe id="f-video" src="https://i.imgur.com/1VkpwcL.gifv" width="540" height="60" scrolling="no" style="border:0" allowfullscreen></iframe>
+
+<!-- E6: imgur's old album snippet uses a protocol-relative src (with stray whitespace); rule 200 redirects it too,
+     and the content script must size it from the resolved URL, not the raw attribute (SPEC §4.3). Also 60 px. -->
+<iframe id="f-pr" src=" //imgur.com/a/0gqRnTf/embed " width="540" height="60" scrolling="no" style="border:0" allowfullscreen></iframe>
+
+<!-- E22: single-image blockquote; inside its Viewer frame body.dataset.state is 'image' and #ibx-media is 683x1024 -->
+<blockquote class="imgur-embed-pub" lang="en" data-id="z4d4kWk"><a href="https://imgur.com/z4d4kWk">imgur image z4d4kWk</a></blockquote>
+</body>
+</html>

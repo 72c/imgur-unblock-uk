@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: onerror fallback on a CSP-locked page</title>
+<!--
+  Served by server.mjs with the Discord-like policy of csp.html: the DNR redirect is blocked, the image fails, and the
+  page's onerror handler shows its own fallback image. The content script's recovery (started by the CSP violation,
+  still in flight when the error handler runs) replaces that fallback with the recovered image: the fallback was set
+  for the failing load itself. The image is inserted 1.5 s after load, once the content script knows its config.
+-->
+<script>
+  window.R = { fallbackShown: false };
+  window.FALLBACK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40"><rect width="120" height="40" fill="#ccc"/></svg>');
+  window.showFallback = (img) => {
+    img.onerror = null;
+    window.R.fallbackShown = true;
+    img.src = window.FALLBACK;
+  };
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const img = document.createElement('img');
+      img.id = 'f';
+      img.alt = 'z4d4kWk.jpg';
+      img.setAttribute('onerror', 'showFallback(this)');
+      img.src = 'https://i.imgur.com/z4d4kWk.jpg';
+      document.body.append(img);
+    }, 1500);
+  });
+</script>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  img { display: block; margin: 8px 0; max-width: 300px; }
+</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: onerror fallback</h1>
+</body>
+</html>

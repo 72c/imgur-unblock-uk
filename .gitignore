@@ -1,0 +1,10 @@
+# Dependencies and generated output (never edit dist/ or .cache/ by hand)
+node_modules/
+dist/
+.cache/
+*.zip
+test/e2e/.profiles/
+
+# Signed Firefox packages (web-ext sign writes to web-ext-artifacts/ unless -a is given)
+web-ext-artifacts/
+*.xpi

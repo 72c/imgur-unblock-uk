@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: blob fallback</title>
+<!--
+  crossorigin="use-credentials" images: the relay's "Access-Control-Allow-Origin: *" (header fixup) is refused for a
+  credentialed request, so the DNR load fails and the content script recovers the image through the blob fallback.
+    #c  recovered as a blob; the test then points it at another imgur image and finally removes it
+    #s  a slideshow: 70 ms after its first slide fails, the page moves on to a non-imgur slide 2 (data: SVG, 100x40).
+        A recovery still in flight for slide 1 must not overwrite slide 2.
+-->
+<script>
+  window.R = { log: [] };
+  window.SLIDE2 = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40"><rect width="100" height="40" fill="#888"/></svg>');
+  let advanced = false;
+  document.addEventListener('error', (e) => {
+    const el = e.target;
+    if (!el || el.id !== 's' || advanced) return;
+    advanced = true;
+    window.R.log.push(`slide 1 failed at ${Math.round(performance.now())}`);
+    setTimeout(() => {
+      el.src = window.SLIDE2;
+      window.R.log.push(`advanced to slide 2 at ${Math.round(performance.now())}`);
+    }, 70);
+  }, true);
+</script>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  img { display: block; margin: 8px 0; max-width: 300px; }
+</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: blob fallback</h1>
+<img id="c" crossorigin="use-credentials" src="https://i.imgur.com/J5LVHEL.jpg" alt="J5LVHEL.jpg">
+<img id="s" crossorigin="use-credentials" src="https://i.imgur.com/z4d4kWkm.jpg" alt="slideshow">
+</body>
+</html>

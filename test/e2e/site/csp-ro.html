@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: report-only CSP</title>
+<!--
+  Served by server.mjs with a REPORT-ONLY policy that leaves out every relay host:
+  Content-Security-Policy-Report-Only: img-src 'self' https://i.imgur.com data:; media-src 'self' https://i.imgur.com;
+  report-uri /csp-report
+  Every DNR redirect fires a violation with disposition "report", but nothing is blocked: the images and the video load
+  through DNR and must be left alone (no re-fetch, no srcset stripping, no Viewer frame).
+-->
+<script>
+  window.R = { violations: [] };
+  document.addEventListener('securitypolicyviolation', (e) => {
+    if (window.R.violations.length < 200) {
+      window.R.violations.push({ blockedURI: e.blockedURI, directive: e.effectiveDirective, disposition: e.disposition, at: Date.now() });
+    }
+  }, true);
+</script>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  img, video { display: block; margin: 8px 0; max-width: 300px; }
+</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: report-only CSP</h1>
+<img id="a" src="https://i.imgur.com/z4d4kWk.jpg" alt="z4d4kWk.jpg">
+<img id="b" src="https://i.imgur.com/J5LVHEL.jpg" srcset="https://i.imgur.com/J5LVHEL.jpg 2x" alt="J5LVHEL.jpg">
+<video id="v" class="ibx-e2e-ro" src="https://i.imgur.com/1VkpwcL.mp4" muted playsinline preload="metadata"></video>
+</body>
+</html>

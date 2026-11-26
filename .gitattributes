@@ -1,0 +1,8 @@
+# Keep LF line endings in the repository and in checkouts on every OS.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.ico binary
+*.zip binary
+*.xpi binary

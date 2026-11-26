@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: lazy</title>
+<style>body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: lazy loading</h1>
+<!-- E14: the page script copies data-src to src after 500 ms; expected 683x1024 -->
+<img id="a" data-src="https://i.imgur.com/z4d4kWk.jpg" alt="lazy z4d4kWk.jpg">
+<script>
+  setTimeout(() => {
+    for (const img of document.querySelectorAll('img[data-src]')) img.src = img.dataset.src;
+  }, 500);
+</script>
+</body>
+</html>

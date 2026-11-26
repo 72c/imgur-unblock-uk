@@ -1,0 +1,80 @@
+/*
+ * Imgur Unblock (UK): design tokens (module M6).
+ *
+ * Linked by the popup, options and onboarding pages, and by the Viewer (M5).
+ * This file holds custom properties only, so it never styles another module's markup.
+ *
+ * Contract tokens (SPEC §5 M6): --ibx-bg, --ibx-fg, --ibx-muted, --ibx-card, --ibx-border,
+ * --ibx-accent, --ibx-accent-fg, --ibx-ok, --ibx-warn, --ibx-bad, --ibx-radius, --ibx-font, --ibx-mono.
+ * The light values of --ibx-ok/--ibx-warn/--ibx-bad are the specified #15803d/#b45309/#b91c1c.
+ * In dark mode they are lightened so that they stay readable as text, dots and borders on
+ * --ibx-bg/--ibx-card. For text on a solid status fill, use --ibx-on-status.
+ *
+ * The extra tokens (--ibx-subtle, --ibx-input, --ibx-input-border, --ibx-track, the *-soft tints, --ibx-on-status,
+ * --ibx-focus, --ibx-shadow) are optional helpers. Consumers should keep fallbacks, for example
+ * var(--ibx-bg, #fff).
+ *
+ * Contrast (WCAG 2.2, checked by test/unit/tokens.test.mjs): text on a *-soft tint is at least 4.5:1 (the light
+ * tints are pale enough for --ibx-accent, --ibx-ok and --ibx-warn text); --ibx-track (an off switch) and
+ * --ibx-input-border (text fields and selects) are at least 3:1 against the card and page backgrounds.
+ */
+:root {
+  color-scheme: light dark;
+
+  --ibx-bg: #f4f5f7;
+  --ibx-fg: #15181d;
+  --ibx-muted: #525b67;
+  --ibx-card: #ffffff;
+  --ibx-border: #d7dbe1;
+  --ibx-accent: #2563eb;
+  --ibx-accent-fg: #ffffff;
+
+  --ibx-ok: #15803d;
+  --ibx-warn: #b45309;
+  --ibx-bad: #b91c1c;
+
+  --ibx-radius: 8px;
+  --ibx-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --ibx-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Optional helpers */
+  --ibx-subtle: #eceef2;
+  --ibx-input: #ffffff;
+  --ibx-input-border: #858d98;
+  --ibx-track: #808894;
+  --ibx-accent-soft: #f0f5ff;
+  --ibx-ok-soft: #ecf8ef;
+  --ibx-warn-soft: #fdf1e2;
+  --ibx-bad-soft: #fdeaea;
+  --ibx-on-status: #ffffff;
+  --ibx-focus: #2563eb;
+  --ibx-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ibx-bg: #101216;
+    --ibx-fg: #e6e8eb;
+    --ibx-muted: #a3abb6;
+    --ibx-card: #181b20;
+    --ibx-border: #2e333b;
+    --ibx-accent: #7aa7ff;
+    --ibx-accent-fg: #0b1220;
+
+    --ibx-ok: #4ade80;
+    --ibx-warn: #fbbf24;
+    --ibx-bad: #f87171;
+
+    --ibx-subtle: #22262d;
+    --ibx-input: #12151a;
+    --ibx-input-border: #6b7380;
+    --ibx-track: #6b7380;
+    --ibx-accent-soft: #17233d;
+    --ibx-ok-soft: #12261a;
+    --ibx-warn-soft: #2a2110;
+    --ibx-bad-soft: #2d1616;
+    --ibx-on-status: #0b0f14;
+    --ibx-focus: #7aa7ff;
+    --ibx-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+}

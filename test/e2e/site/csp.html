@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: CSP</title>
+<!--
+  Served by server.mjs with a Discord-like policy:
+  default-src 'self' 'unsafe-inline'; img-src 'self' https://i.imgur.com blob: data:;
+  media-src https://i.imgur.com blob:; frame-src https://i.imgur.com https://imgur.com
+-->
+<script>
+  // Records ibx:embedSize messages (which replaced <video> sent them) and CSP violations, for diagnostics.
+  window.R = { msgs: [], violations: [] };
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || typeof d !== 'object' || d.type !== 'ibx:embedSize') return;
+    let frame = null;
+    for (const f of document.querySelectorAll('iframe')) {
+      if (f.contentWindow === e.source) {
+        frame = { id: f.id || null, cls: f.className || null, src: f.getAttribute('src') };
+        break;
+      }
+    }
+    if (window.R.msgs.length < 2000) window.R.msgs.push({ origin: e.origin, height: d.height, frame, at: Date.now() });
+  });
+  document.addEventListener('securitypolicyviolation', (e) => {
+    if (window.R.violations.length < 200) {
+      window.R.violations.push({ blockedURI: e.blockedURI, directive: e.effectiveDirective, at: Date.now() });
+    }
+  }, true);
+</script>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  img, video, iframe { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: CSP-locked page</h1>
+
+<!-- E7: still; the DNR redirect target is outside img-src, so recovery is an isolated-world src or a blob -->
+<img id="a" src="https://i.imgur.com/z4d4kWk.jpg" alt="z4d4kWk.jpg">
+
+<!-- E7: video with src; replaced by a Viewer embed iframe (the content script copies className to the iframe) -->
+<video id="v" class="ibx-e2e-vsrc" src="https://i.imgur.com/1VkpwcL.gifv" muted autoplay playsinline></video>
+
+<!-- E20: video with a <source> child; the <source> error (capture phase) triggers the replacement -->
+<video id="vs" class="ibx-e2e-vsource" muted><source src="https://i.imgur.com/1VkpwcL.mp4" type="video/mp4"></video>
+</body>
+</html>

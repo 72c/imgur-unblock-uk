@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: embeds far below the fold</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; max-width: 760px; }
+  .spacer { height: 5000px; background: linear-gradient(#f4f4f4, #e4e4e4); }
+  iframe { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: album embeds far below the fold</h1>
+<div class="spacer"></div>
+
+<!-- E32: album blockquote 5000 px down; the content script replaces it with a Viewer embed frame (loading="lazy") -->
+<blockquote class="imgur-embed-pub" lang="en" data-id="a/0gqRnTf"><a href="https://imgur.com/a/0gqRnTf">imgur album 0gqRnTf</a></blockquote>
+
+<div class="spacer"></div>
+
+<!-- E32: the page's own album iframe, 10000 px down. It loads at once (DNR rule 200 → Viewer embed), so only the
+     Viewer's own visibility gate keeps its items from rendering before it is on screen. -->
+<iframe id="f-far" src="https://imgur.com/a/0gqRnTf/embed?pub=true&amp;context=false" width="540" height="480" scrolling="no" style="border:0" allowfullscreen></iframe>
+
+<div class="spacer"></div>
+</body>
+</html>

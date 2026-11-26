@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Imgur Unblock</title>
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="./popup.css">
+  <script type="module" src="./popup.js"></script>
+</head>
+<body data-idle>
+  <header class="head">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect class="mark-bg" x="1" y="1" width="22" height="22" rx="6"/>
+        <path d="M10 6.5H7.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 12l5.5-5.5M13.5 6.5h4v4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Imgur Unblock</span>
+    </div>
+    <label class="switch" title="Turn Imgur Unblock on or off">
+      <input type="checkbox" role="switch" id="main-switch" aria-label="Imgur Unblock on" disabled>
+      <span class="switch-track" aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <section class="status" aria-label="Status">
+    <div class="status-row">
+      <span id="ibx-pill" class="ibx-pill" data-tone="muted" role="status" aria-live="polite">Checking…</span>
+      <div class="menu-wrap">
+        <button type="button" id="pause-btn" class="btn btn-small btn-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="pause-menu" disabled>Pause</button>
+        <div id="pause-menu" class="menu" role="menu" aria-labelledby="pause-btn" hidden>
+          <button type="button" role="menuitem" class="menu-item" data-pause="hour">Pause for 1 hour</button>
+          <button type="button" role="menuitem" class="menu-item" data-pause="restart">Pause until browser restart</button>
+          <button type="button" role="menuitem" class="menu-item" data-pause="resume">Resume</button>
+        </div>
+      </div>
+    </div>
+    <p id="canary-line" class="sub"></p>
+  </section>
+
+  <div id="banner-slot"></div>
+
+  <section id="site" class="block" aria-labelledby="site-host">
+    <div class="row">
+      <div class="row-main">
+        <span id="site-host" class="site-host">This tab</span>
+        <span id="site-note" class="sub"></span>
+      </div>
+      <label class="switch" id="site-switch-wrap" hidden>
+        <input type="checkbox" role="switch" id="site-switch" aria-label="Fix imgur on this site">
+        <span class="switch-track" aria-hidden="true"></span>
+      </label>
+    </div>
+    <p id="site-stats" class="stats"></p>
+    <div id="site-reload" class="reload" hidden>
+      <span>Reload the page to apply the change.</span>
+      <button type="button" id="site-reload-btn" class="link-btn">Reload page</button>
+    </div>
+    <details id="site-items" class="items-wrap" hidden>
+      <summary id="site-items-summary">Items on this page</summary>
+      <ul id="site-item-list" class="items"></ul>
+    </details>
+  </section>
+
+  <section id="routes" class="block block-flush" aria-label="Where imgur content goes">
+    <ul class="routes">
+      <li>
+        <a class="route" id="route-images" href="options.html#images">
+          <span class="route-name">Images</span>
+          <span class="route-dot" data-tone="muted" aria-hidden="true"></span>
+          <span class="route-value">…</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li>
+        <a class="route" id="route-video" href="options.html#video">
+          <span class="route-name">Videos</span>
+          <span class="route-dot" data-tone="muted" aria-hidden="true"></span>
+          <span class="route-value">…</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li>
+        <a class="route" id="route-pages" href="options.html#pages">
+          <span class="route-name">Pages</span>
+          <span class="route-dot" data-tone="muted" aria-hidden="true"></span>
+          <span class="route-value">…</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </li>
+    </ul>
+    <p id="routes-note" class="sub routes-note" hidden></p>
+  </section>
+
+  <footer class="foot">
+    <button type="button" id="ibx-recheck" class="btn btn-small">Recheck</button>
+    <nav class="foot-links" aria-label="More">
+      <a href="options.html" id="link-options">Options</a>
+      <a href="options.html#privacy" id="link-privacy">What's sent where</a>
+      <button type="button" id="copy-diag" class="link-btn">Copy diagnostic</button>
+    </nav>
+  </footer>
+  <p id="private-hint" class="hint" hidden>Private windows: to use Imgur Unblock there, open about:addons, choose Imgur Unblock and allow “Run in Private Windows”.</p>
+  <p id="popup-msg" class="msg" role="status" aria-live="polite"></p>
+</body>
+</html>

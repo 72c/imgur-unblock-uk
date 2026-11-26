@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: document.write frames</title>
+<!--
+  Served by server.mjs with the Discord-like policy of csp.html; the about:blank frames below inherit it, so the DNR
+  redirect of their image is blocked and only the content script can show it.
+  Widget, editor and ad frames are often filled with document.open()/write(), which erases every event listener of the
+  frame's document and window. The content script must notice and listen again.
+    #w-sync  filled right after insertion
+    #w-late  filled 1.5 s later (after the content script got its config)
+    #dom     control: filled through the DOM
+-->
+<script>
+  const IMG = 'https://i.imgur.com/z4d4kWk.jpg';
+  function frame(id) {
+    const f = document.createElement('iframe');
+    f.id = id;
+    f.width = '260';
+    f.height = '420';
+    document.body.append(f);
+    return f;
+  }
+  function write(f) {
+    const d = f.contentDocument;
+    d.open();
+    d.write(`<!doctype html><html><body style="margin:0"><img id="img" src="${IMG}" style="max-width:250px"></body></html>`);
+    d.close();
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    write(frame('w-sync'));
+    const late = frame('w-late');
+    setTimeout(() => write(late), 1500);
+    const dom = frame('dom').contentDocument;
+    const img = dom.createElement('img');
+    img.id = 'img';
+    img.src = IMG;
+    img.style.maxWidth = '250px';
+    dom.body.append(img);
+  });
+</script>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  iframe { border: 1px solid #ccc; margin: 4px; vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: document.write frames</h1>
+</body>
+</html>

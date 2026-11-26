@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Welcome to Imgur Unblock</title>
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="./onboarding.css">
+  <script type="module" src="./onboarding.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect class="mark-bg" x="1" y="1" width="22" height="22" rx="6"/>
+        <path d="M10 6.5H7.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 12l5.5-5.5M13.5 6.5h4v4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>Welcome to Imgur Unblock</h1>
+      <p class="lead">Imgur blocks the UK. Imgur Unblock shows imgur images, videos and albums anyway, by fetching them through DuckDuckGo's image proxy, imgup.uk and rimgo mirrors. It works straight away: these steps show what it does and let you adjust it.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step" id="step-check" aria-labelledby="step-check-h">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div class="step-body">
+          <h2 id="step-check-h">Checking your connection</h2>
+          <p id="ibx-onb-verdict" class="verdict" role="status" aria-live="polite">Checking whether imgur is blocked here…</p>
+          <p id="verdict-detail" class="muted"></p>
+          <button type="button" id="verdict-retry" class="btn btn-small" hidden>Check again</button>
+        </div>
+      </li>
+
+      <li class="step" id="step-access" aria-labelledby="step-access-h">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div class="step-body">
+          <h2 id="step-access-h">Site access</h2>
+          <p id="access-checking" class="muted">Checking…</p>
+          <p id="access-ok" class="ok-line" hidden>Imgur Unblock can see every site, so it can fix imgur content wherever it appears.</p>
+          <div id="access-needed" hidden>
+            <p>Imgur Unblock doesn't have access to every site. Imgur images appear on many sites, and the browser only redirects them on sites the extension is allowed to see. It does not read or collect what is on those pages.</p>
+            <button type="button" id="access-grant" class="btn btn-primary">Grant access</button>
+          </div>
+          <p id="access-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </li>
+
+      <li class="step" id="step-video" aria-labelledby="step-video-h">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div class="step-body">
+          <h2 id="step-video-h">Videos</h2>
+          <p>Imgur blocks video files in the UK, so videos play through a relay.</p>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Use imgup.uk relay</span>
+              <span class="toggle-desc">imgup.uk sees which imgur videos and albums you open. No seeking.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-allow-relay" disabled><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Use community relays (volunteer Misskey servers; seekable)</span>
+              <span class="toggle-desc">These servers are run by volunteers for their own communities. Use sparingly. They see the video URLs you watch.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-allow-community" disabled><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <p class="hint">Have a server outside the UK? <a href="options.html#video" target="_blank" rel="noopener" id="link-custom-relay">Add your own relay</a>.</p>
+          <p id="video-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </li>
+
+      <li class="step" id="step-pages" aria-labelledby="step-pages-h">
+        <span class="step-num" aria-hidden="true">4</span>
+        <div class="step-body">
+          <h2 id="step-pages-h">Albums &amp; pages</h2>
+          <p>Opened on a rimgo mirror (open-source imgur front-end run by volunteers).</p>
+          <div class="mirror">
+            <div class="mirror-main">
+              <span id="mirror-host" class="mirror-host">…</span>
+              <span id="mirror-meta" class="mirror-meta"></span>
+            </div>
+            <a href="options.html#pages" target="_blank" rel="noopener" id="mirror-change" class="btn btn-small">Change</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="step" id="step-done" aria-labelledby="step-done-h">
+        <span class="step-num" aria-hidden="true">5</span>
+        <div class="step-body">
+          <h2 id="step-done-h">Done</h2>
+          <p>Try it:</p>
+          <ul class="try">
+            <li><a class="try-link" href="https://i.imgur.com/z4d4kWk.jpg" target="_blank" rel="noopener noreferrer">An image</a> <code>i.imgur.com/z4d4kWk.jpg</code></li>
+            <li><a class="try-link" href="https://imgur.com/a/0gqRnTf" target="_blank" rel="noopener noreferrer">An album</a> <code>imgur.com/a/0gqRnTf</code></li>
+            <li><a class="try-link" href="https://i.imgur.com/1VkpwcL.gifv" target="_blank" rel="noopener noreferrer">A video</a> <code>i.imgur.com/1VkpwcL.gifv</code></li>
+          </ul>
+          <p id="private-hint" class="hint" hidden></p>
+          <p class="muted">The toolbar button shows what Imgur Unblock is doing on each site, and lets you pause it or turn it off there.</p>
+          <div class="btn-row">
+            <button type="button" id="finish" class="btn btn-primary">Finish</button>
+            <a href="options.html" target="_blank" rel="noopener" class="btn">All options</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

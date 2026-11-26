@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: failed videos before switching on</title>
+<!--
+  Loaded while the extension is off: both videos fail (the src one with MediaError 4; the <source> one with error null
+  and networkState NETWORK_NO_SOURCE). Switching the extension on runs the content script's sweep, which must replace
+  both with Viewer embeds.
+-->
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  video, iframe { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>Imgur Unblock E2E: failed videos</h1>
+<video id="vsrc" class="ibx-e2e-sweep-src" src="https://i.imgur.com/1VkpwcL.mp4" muted playsinline></video>
+<video id="vsource" class="ibx-e2e-sweep-source" muted playsinline><source src="https://i.imgur.com/1VkpwcL.mp4" type="video/mp4"></video>
+</body>
+</html>

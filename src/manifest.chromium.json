@@ -1,0 +1,7 @@
+{
+  "minimum_chrome_version": "121",
+  "incognito": "not_allowed",
+  "permissions": ["declarativeNetRequestWithHostAccess", "storage", "alarms", "proxy"],
+  "optional_permissions": ["webRequest", "webRequestAuthProvider"],
+  "background": { "service_worker": "background/index.js", "type": "module" }
+}

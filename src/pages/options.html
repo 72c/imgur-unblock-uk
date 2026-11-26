@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Imgur Unblock · Options</title>
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="./options.css">
+  <script type="module" src="./options.js"></script>
+</head>
+<body class="page-options">
+  <a class="skip-link" href="#main">Skip to settings</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect class="mark-bg" x="1" y="1" width="22" height="22" rx="6"/>
+          <path d="M10 6.5H7.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 12l5.5-5.5M13.5 6.5h4v4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Imgur Unblock</span>
+        <span class="brand-sub">Options</span>
+        <span id="version" class="version"></span>
+      </div>
+      <span id="state-pill" class="ibx-pill" data-tone="muted" role="status" aria-live="polite">Checking…</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Settings sections">
+      <a href="#general">General</a>
+      <a href="#sites">Sites</a>
+      <a href="#images">Images</a>
+      <a href="#video">Video</a>
+      <a href="#pages">Albums &amp; pages</a>
+      <a href="#proxy">Own proxy</a>
+      <a href="#privacy">What's sent where</a>
+      <a href="#diagnostics">Diagnostics</a>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <div id="access-banner" class="banner" role="alert" hidden>
+        <p><strong>Imgur Unblock doesn't have access to every site.</strong> It can only fix imgur content on sites it is allowed to see.</p>
+        <button type="button" id="access-grant" class="btn btn-primary">Grant access</button>
+      </div>
+
+      <!-- ===================================================================== General -->
+      <section id="general" class="card" aria-labelledby="general-h">
+        <h2 id="general-h">General</h2>
+        <fieldset class="group">
+          <legend>Mode</legend>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="mode" value="auto">
+              <span class="choice-body">
+                <span class="choice-title">Auto <span class="tag">recommended</span></span>
+                <span class="choice-desc">Relays imgur while it is blocked here, and stands by when imgur works directly (for example on a VPN or abroad).</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="always">
+              <span class="choice-body">
+                <span class="choice-title">Always relay</span>
+                <span class="choice-desc">Relays imgur even when it seems to work directly.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="ownproxy">
+              <span class="choice-body">
+                <span class="choice-title">Own proxy</span>
+                <span class="choice-desc">Sends only imgur traffic through your own proxy outside the UK. Set it up under Own proxy below.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="off">
+              <span class="choice-body">
+                <span class="choice-title">Off</span>
+                <span class="choice-desc">Leaves imgur alone everywhere.</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <p id="mode-status" class="status" role="status" aria-live="polite"></p>
+
+        <div class="group">
+          <h3 id="pause-h">Pause</h3>
+          <p id="pause-state" class="lead">Not paused.</p>
+          <div class="btn-row" role="group" aria-labelledby="pause-h">
+            <button type="button" class="btn" id="pause-hour">Pause for 1 hour</button>
+            <button type="button" class="btn" id="pause-restart">Pause until browser restart</button>
+            <button type="button" class="btn" id="pause-resume">Resume</button>
+          </div>
+          <p class="hint">A pause applies to this device only.</p>
+          <p id="pause-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="group">
+          <h3>Behaviour</h3>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Show count on toolbar icon</span>
+              <span class="toggle-desc">The number of imgur images fixed on the current tab.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-badge"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Replace imgur embeds on other sites</span>
+              <span class="toggle-desc">Shows embedded imgur posts, frames and videos through the built-in viewer.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-embeds"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <p id="general-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== Sites -->
+      <section id="sites" class="card" aria-labelledby="sites-h">
+        <h2 id="sites-h">Sites</h2>
+        <p class="lead">Imgur Unblock leaves imgur content alone on these sites. Links from them to imgur still open in the viewer.</p>
+        <form id="site-form" class="group" novalidate>
+          <label for="site-input" class="field-label">Turn off on a site</label>
+          <div class="input-row">
+            <input id="site-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="300" placeholder="example.com" aria-describedby="site-error">
+            <button type="submit" class="btn">Add</button>
+          </div>
+          <p id="site-error" class="field-error" role="alert"></p>
+        </form>
+        <ul id="site-list" class="simple-list" aria-label="Sites where Imgur Unblock is off"></ul>
+        <p id="site-empty" class="muted">No sites are turned off.</p>
+        <p id="site-count" class="hint"></p>
+      </section>
+
+      <!-- ===================================================================== Images -->
+      <section id="images" class="card" aria-labelledby="images-h">
+        <h2 id="images-h">Images</h2>
+        <p class="lead">Imgur images load through the first working relay in this list. A relay that keeps failing is paused for a while and the next one takes over.</p>
+        <ul id="image-chain" class="chain" aria-label="Image relays, in the order they are tried"></ul>
+        <p id="image-chain-note" class="note" hidden></p>
+        <p id="image-status" class="status" role="status" aria-live="polite"></p>
+
+        <form id="relay-form-image" class="relay-form group" novalidate>
+          <h3>Add a custom image relay</h3>
+          <p class="muted">A relay is a server outside the UK that fetches imgur files for you. Put <code>{url}</code> where the imgur address goes, or <code>{enc}</code> for an encoded address. Before a relay is switched on it is tested with a known image.</p>
+          <p class="hint">Websites you visit can see this address, so never put a password, token or secret path in it. Protect your relay on the server instead (for example: fetch imgur only, from your IP address only).</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="relay-image-label">Name</label>
+              <input id="relay-image-label" name="label" type="text" maxlength="40" autocomplete="off" placeholder="My relay" aria-describedby="relay-image-label-err">
+              <p id="relay-image-label-err" class="field-error" data-err="label"></p>
+            </div>
+            <div class="field field-wide">
+              <label for="relay-image-template">Address template</label>
+              <input id="relay-image-template" name="template" type="text" inputmode="url" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://relay.example.org/proxy/?url={url}" aria-describedby="relay-image-template-msg">
+              <p id="relay-image-template-msg" class="field-msg" data-err="template" aria-live="polite"></p>
+            </div>
+          </div>
+          <fieldset class="kinds" aria-describedby="relay-image-kinds-err">
+            <legend>Use it for</legend>
+            <label class="check"><input type="checkbox" name="kind" value="image" checked> Images</label>
+            <label class="check"><input type="checkbox" name="kind" value="video"> Videos</label>
+          </fieldset>
+          <p id="relay-image-kinds-err" class="field-error" data-err="kinds"></p>
+          <div class="btn-row"><button type="submit" class="btn btn-primary">Test and add</button></div>
+          <p class="status" data-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ===================================================================== Video -->
+      <section id="video" class="card" aria-labelledby="video-h">
+        <h2 id="video-h">Video</h2>
+        <p class="lead">Imgur blocks video files in the UK, so videos play through a relay.</p>
+        <div class="group">
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Use imgup.uk relay</span>
+              <span class="toggle-desc">imgup.uk sees which imgur videos and albums you open. No seeking. It is also the image fallback and lists albums for the built-in album view.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-allow-relay"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Use community relays (volunteer Misskey servers; seekable)</span>
+              <span class="toggle-desc">These servers are run by volunteers for their own communities. Use sparingly. They see the video URLs you watch.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-allow-community"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Prefer seekable relays</span>
+              <span class="toggle-desc" id="prefer-seekable-desc">Try the community relays, which support seeking, before imgup.uk. Needs community relays.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-prefer-seekable" aria-describedby="prefer-seekable-desc"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <p id="video-toggle-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="group">
+          <h3>Video relays, in the order they are tried</h3>
+          <ul id="video-chain" class="chain" aria-label="Video relays, in the order they are tried"></ul>
+          <p id="video-chain-note" class="note" hidden></p>
+          <p class="hint">Switching a relay off here also switches it off for images.</p>
+          <p id="video-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="group">
+          <h3>Test video playback</h3>
+          <p class="muted">Plays a short test video (4 seconds) through your video relays.</p>
+          <div class="btn-row"><button type="button" id="video-test" class="btn">Test video</button></div>
+          <p id="video-test-status" class="status" role="status" aria-live="polite"></p>
+          <div id="video-test-slot" class="test-slot"></div>
+        </div>
+
+        <form id="relay-form-video" class="relay-form group" novalidate>
+          <h3>Add a custom video relay</h3>
+          <p class="muted">The most reliable option is your own relay: run <a href="https://github.com/misskey-dev/media-proxy" target="_blank" rel="noopener noreferrer">misskey-dev/media-proxy</a> on a server outside the UK and enter its address here, for example <code>https://media.example.org/?url={url}</code>. Before a relay is switched on it is tested with a known video.</p>
+          <p class="hint">Websites you visit can see this address, so never put a password, token or secret path in it. Protect your relay on the server instead (for example: fetch imgur only, from your IP address only).</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="relay-video-label">Name</label>
+              <input id="relay-video-label" name="label" type="text" maxlength="40" autocomplete="off" placeholder="My media proxy" aria-describedby="relay-video-label-err">
+              <p id="relay-video-label-err" class="field-error" data-err="label"></p>
+            </div>
+            <div class="field field-wide">
+              <label for="relay-video-template">Address template</label>
+              <input id="relay-video-template" name="template" type="text" inputmode="url" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://media.example.org/?url={url}" aria-describedby="relay-video-template-msg">
+              <p id="relay-video-template-msg" class="field-msg" data-err="template" aria-live="polite"></p>
+            </div>
+          </div>
+          <fieldset class="kinds" aria-describedby="relay-video-kinds-err">
+            <legend>Use it for</legend>
+            <label class="check"><input type="checkbox" name="kind" value="image"> Images</label>
+            <label class="check"><input type="checkbox" name="kind" value="video" checked> Videos</label>
+          </fieldset>
+          <p id="relay-video-kinds-err" class="field-error" data-err="kinds"></p>
+          <div class="btn-row"><button type="submit" class="btn btn-primary">Test and add</button></div>
+          <p class="status" data-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ===================================================================== Pages -->
+      <section id="pages" class="card" aria-labelledby="pages-h">
+        <h2 id="pages-h">Albums &amp; pages</h2>
+        <p class="lead">Posts, albums, galleries, user pages and tags open on a <strong>rimgo mirror</strong>: an open-source imgur front-end run by volunteers. The mirror sees the imgur pages you open.</p>
+
+        <div class="group">
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Switch mirrors automatically</span>
+              <span class="toggle-desc">When your mirror is down, use the next one that works.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-auto-switch"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-title">Prefer mirrors that don't collect data</span>
+              <span class="toggle-desc">Skips mirrors whose operators say they collect data. Your chosen mirror and your own mirrors are always kept.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="opt-prefer-nodata"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+        </div>
+
+        <fieldset class="group">
+          <legend>Mirror</legend>
+          <div id="instance-list" class="instances"></div>
+          <p id="instance-note" class="hint"></p>
+          <div class="btn-row"><button type="button" id="instance-refresh" class="btn">Refresh list</button></div>
+          <p id="instance-status" class="status" role="status" aria-live="polite"></p>
+        </fieldset>
+
+        <form id="instance-form" class="group" novalidate>
+          <label for="instance-input" class="field-label">Add your own mirror</label>
+          <div class="input-row">
+            <input id="instance-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="200" placeholder="https://rimgo.example.org" aria-describedby="instance-error">
+            <button type="submit" class="btn">Add</button>
+          </div>
+          <p id="instance-error" class="field-error" role="alert"></p>
+          <ul id="custom-instance-list" class="simple-list" aria-label="Your mirrors"></ul>
+        </form>
+
+        <fieldset class="group">
+          <legend>Single-image and video posts</legend>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="singlePosts" value="viewer">
+              <span class="choice-body">
+                <span class="choice-title">Viewer quick view</span>
+                <span class="choice-desc">Shows the image or video straight away in the built-in viewer.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="singlePosts" value="rimgo">
+              <span class="choice-body">
+                <span class="choice-title">rimgo</span>
+                <span class="choice-desc">Opens the full post, with its title and description, on the mirror.</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Albums</legend>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="albums" value="rimgo">
+              <span class="choice-body">
+                <span class="choice-title">rimgo</span>
+                <span class="choice-desc">Opens albums and galleries on the mirror.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="albums" value="builtin">
+              <span class="choice-body">
+                <span class="choice-title">Built-in album view</span>
+                <span class="choice-desc">Lists the album's images in the viewer. imgup.uk is used to list them.</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <p id="pages-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- ===================================================================== Own proxy -->
+      <section id="proxy" class="card" aria-labelledby="proxy-h">
+        <h2 id="proxy-h">Own proxy</h2>
+        <p class="lead">If you have a proxy server outside the UK (for example from a VPN provider, or your own server), Imgur Unblock can send <strong>only imgur traffic</strong> through it. You then see the real imgur, including comments, sign-in and uploads. Everything else stays direct.</p>
+        <div id="proxy-current" class="current" hidden>
+          <span id="proxy-current-pill" class="ibx-pill" data-tone="muted"></span>
+          <span id="proxy-current-text" class="current-text"></span>
+          <button type="button" id="proxy-stop" class="btn btn-small">Stop using own proxy</button>
+        </div>
+
+        <form id="proxy-form" class="proxy-form group" novalidate autocomplete="off">
+          <div class="form-grid proxy-grid">
+            <div class="field">
+              <label for="proxy-scheme">Type</label>
+              <select id="proxy-scheme">
+                <option value="http">HTTP</option>
+                <option value="https">HTTPS</option>
+                <option value="socks5">SOCKS5</option>
+                <option value="socks4">SOCKS4</option>
+              </select>
+            </div>
+            <div class="field field-grow">
+              <label for="proxy-host">Host</label>
+              <input id="proxy-host" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="255" placeholder="proxy.example.net" aria-describedby="proxy-host-err">
+              <p id="proxy-host-err" class="field-error"></p>
+            </div>
+            <div class="field field-port">
+              <label for="proxy-port">Port</label>
+              <input id="proxy-port" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="8080" aria-describedby="proxy-port-err">
+              <p id="proxy-port-err" class="field-error"></p>
+            </div>
+          </div>
+          <p id="proxy-socks-note" class="note" hidden></p>
+          <div class="form-grid auth-grid">
+            <div class="field">
+              <label for="proxy-user">Username</label>
+              <input id="proxy-user" type="text" autocomplete="off" spellcheck="false" maxlength="256" placeholder="optional" aria-describedby="proxy-user-err">
+              <p id="proxy-user-err" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="proxy-pass">Password</label>
+              <div class="input-row">
+                <input id="proxy-pass" type="password" autocomplete="new-password" spellcheck="false" maxlength="256" placeholder="optional">
+                <button type="button" id="proxy-pass-toggle" class="btn btn-small" aria-pressed="false" aria-controls="proxy-pass">Show</button>
+              </div>
+            </div>
+          </div>
+          <label class="check remember">
+            <input type="checkbox" id="proxy-remember" aria-describedby="proxy-remember-warn">
+            Remember password on this device
+          </label>
+          <p id="proxy-remember-warn" class="hint warn-text">The password is stored unencrypted on this device. Without this, you enter it again after the browser restarts.</p>
+          <p id="proxy-error" class="field-error" role="alert"></p>
+
+          <div id="proxy-grant-row" class="grant-row">
+            <p id="proxy-grant-desc" class="grant-desc">The browser asks before an extension may use a proxy.</p>
+            <div class="btn-row">
+              <button type="button" id="proxy-grant" class="btn">Allow proxy access</button>
+              <span id="proxy-perm-state" class="perm-state" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="proxy-test" class="btn">Test connection</button>
+            <button type="button" id="proxy-save" class="btn btn-primary">Save &amp; use own proxy</button>
+            <button type="button" id="proxy-forget" class="link-btn">Forget password</button>
+          </div>
+          <p id="proxy-result" class="result" role="status" aria-live="polite"></p>
+          <p id="proxy-save-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="group">
+          <h3>Good to know</h3>
+          <ul class="bullets">
+            <li id="caveat-chromium">Chrome and Edge have a single proxy setting for the whole browser, and a VPN extension can take it over.</li>
+            <li>While own proxy is on, every other site connects directly. If your network normally needs a proxy (for example at work), that proxy is bypassed.</li>
+            <li>Private (incognito) windows are not supported.</li>
+            <li>If the proxy stops working, imgur goes through the relays until it works again.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================================================================== Privacy -->
+      <section id="privacy" class="card" aria-labelledby="privacy-h">
+        <h2 id="privacy-h">What's sent where</h2>
+        <p class="lead">Imgur Unblock fetches imgur content through these services. Each one sees the imgur addresses it fetches for you, and your IP address.</p>
+        <div class="table-wrap">
+          <table class="privacy-table">
+            <thead>
+              <tr><th scope="col">Service</th><th scope="col">What it sees</th><th scope="col">Now</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">DuckDuckGo image proxy</th><td>The imgur image addresses you load, plus your IP address.</td><td id="pv-ddg"></td></tr>
+              <tr><th scope="row">imgup.uk</th><td>The imgur video addresses and album IDs you open (and images when DuckDuckGo fails), plus your IP address.</td><td id="pv-imgup"></td></tr>
+              <tr><th scope="row">Community relays</th><td>The imgur video and image addresses they fetch for you, plus your IP address. Run by volunteers.</td><td id="pv-community"></td></tr>
+              <tr><th scope="row">Your custom relays</th><td>The imgur addresses they fetch for you, plus your IP address.</td><td id="pv-custom"></td></tr>
+              <tr><th scope="row">Your rimgo mirror</th><td>The imgur pages you open (posts, albums, galleries, users and tags), plus your IP address.</td><td id="pv-rimgo"></td></tr>
+              <tr><th scope="row">Your proxy</th><td>All imgur traffic, in own-proxy mode.</td><td id="pv-proxy"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="strong-line">Referer is stripped. Nothing is sent to the developer.</p>
+        <p class="muted">The addresses of the pages you visit are not sent to these services. To notice when imgur works directly, the extension requests one small imgur image about every 30 minutes, and also when you open the toolbar popup if the last check is more than 5 minutes old, and when the welcome page opens. It updates its list of rimgo mirrors from rimgo.codeberg.page once a week.</p>
+      </section>
+
+      <!-- ===================================================================== Diagnostics -->
+      <section id="diagnostics" class="card" aria-labelledby="diagnostics-h">
+        <h2 id="diagnostics-h">Diagnostics</h2>
+        <div class="btn-row">
+          <button type="button" id="diag-recheck" class="btn">Recheck all</button>
+          <button type="button" id="diag-copy" class="btn">Copy state</button>
+          <button type="button" id="diag-export" class="btn">Export JSON</button>
+          <button type="button" id="diag-clear" class="btn">Clear log</button>
+        </div>
+        <p id="diag-status" class="status" role="status" aria-live="polite"></p>
+        <dl id="diag-summary" class="summary"></dl>
+        <details class="group">
+          <summary>Current state (JSON)</summary>
+          <pre id="diag-state" class="code"></pre>
+        </details>
+        <div class="group">
+          <h3>Log</h3>
+          <p id="diag-empty" class="muted">The log is empty.</p>
+          <div class="table-wrap">
+            <table id="diag-log" class="log" hidden>
+              <thead><tr><th scope="col">Time</th><th scope="col">Kind</th><th scope="col">Message</th></tr></thead>
+              <tbody id="diag-log-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="group danger-zone">
+          <h3>Reset</h3>
+          <p class="muted">Restores every setting to its default, ends any pause and forgets a remembered proxy password.</p>
+          <div class="btn-row">
+            <button type="button" id="reset-btn" class="btn btn-danger">Reset all settings…</button>
+          </div>
+          <div id="reset-confirm" class="confirm" role="group" aria-label="Confirm reset" hidden>
+            <span>Reset everything to the defaults?</span>
+            <button type="button" id="reset-yes" class="btn btn-danger">Yes, reset</button>
+            <button type="button" id="reset-no" class="btn">Cancel</button>
+          </div>
+          <p id="reset-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

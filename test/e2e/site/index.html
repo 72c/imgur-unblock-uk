@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBX E2E: index</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  img, video { display: block; margin: 8px 0; }
+</style>
+<script>
+  // Filled in by this page; run.mjs reads it for E3. Image assertions use naturalWidth/naturalHeight only.
+  window.R = { fetch: null };
+</script>
+</head>
+<body>
+<h1>Imgur Unblock E2E: index</h1>
+
+<!-- E1, E2, E8, E9, E16, E18, E21: plain still on i.imgur.com (683x1024; UK placeholder 336x478) -->
+<img id="a" src="https://i.imgur.com/z4d4kWk.jpg" alt="z4d4kWk.jpg">
+
+<!-- E2: uppercase extension (242x266) -->
+<img id="b" src="https://i.imgur.com/J5LVHEL.JPG" alt="J5LVHEL.JPG">
+
+<!-- E2: srcset only; Firefox requests it as type imageset (1280x1002) -->
+<img id="c" srcset="https://i.imgur.com/K0qfrNT.png 1x" alt="K0qfrNT.png srcset">
+
+<!-- E2: <picture> with a webp source of the m thumbnail (214x320) -->
+<picture>
+  <source srcset="https://i.imgur.com/z4d4kWkm.webp" type="image/webp">
+  <img id="d" src="https://i.imgur.com/z4d4kWkm.jpg" alt="z4d4kWkm picture">
+</picture>
+
+<!-- E2: page host imgur.com/{id}.jpg (683x1024) -->
+<img id="e" src="https://imgur.com/z4d4kWk.jpg" alt="imgur.com/z4d4kWk.jpg">
+
+<!-- E2: _d resize variant (0 < width <= 200) -->
+<img id="f" src="https://i.imgur.com/z4d4kWk_d.webp?maxwidth=200&amp;fidelity=grand" alt="z4d4kWk_d.webp?maxwidth=200">
+
+<!-- E2: i.imgur.io host (242x266) -->
+<img id="g" src="https://i.imgur.io/J5LVHEL.jpg" alt="i.imgur.io/J5LVHEL.jpg">
+
+<!-- E1 (error code 4 without the extension), E4 (videoWidth 854 via the video relay) -->
+<video id="v" src="https://i.imgur.com/1VkpwcL.gifv" muted autoplay playsinline></video>
+
+<!-- E8: navigation link (rule 300 has no initiator exclusion, so it reaches the Viewer from a disabled site) -->
+<p><a id="nav" href="https://imgur.com/gallery/0XP5I4z">imgur gallery post 0XP5I4z</a></p>
+
+<script>
+  // E3: page fetch() of an imgur still; readable only with the ACAO fixup on the redirect target.
+  fetch('https://i.imgur.com/J5LVHEL.jpg').then(async (r) => {
+    const buf = await r.arrayBuffer();
+    window.R.fetch = { status: r.status, type: r.headers.get('content-type'), bytes: buf.byteLength };
+  }).catch((e) => {
+    window.R.fetch = { error: String(e) };
+  });
+</script>
+</body>
+</html>

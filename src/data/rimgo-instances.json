@@ -1,0 +1,11 @@
+[
+  {"origin":"https://r.opnxng.com","country":"DE","provider":"Datalix","dataCollected":false,"verified":"2026-10-16"},
+  {"origin":"https://imgur.artemislena.eu","country":"DE","provider":"Vodafone Deutschland","dataCollected":false,"verified":"2026-10-16"},
+  {"origin":"https://rimgo.bloat.cat","country":"DE","provider":"Datalix","dataCollected":false,"verified":"2026-10-16"},
+  {"origin":"https://anaimg.starbeamrainbowlabs.com","country":"FR","provider":"OVH","dataCollected":false,"verified":"2026-10-16"},
+  {"origin":"https://ri.nadeko.net","country":"CL","provider":"Movistar","dataCollected":false,"verified":"2026-10-16"},
+  {"origin":"https://rimgo.4o1x5.dev","country":"HU","provider":"Telekom","dataCollected":true,"verified":"2026-10-16"},
+  {"origin":"https://rimgo.catsarch.com","country":"US","provider":"OVH","dataCollected":true,"verified":"2026-10-16"},
+  {"origin":"https://ri.bcow.xyz","country":"CA","provider":"BunnyCDN","dataCollected":true,"verified":"2026-10-16"},
+  {"origin":"https://rimgo.canine.tools","country":"US","provider":"OVH","dataCollected":true,"verified":"2026-10-16"}
+]
